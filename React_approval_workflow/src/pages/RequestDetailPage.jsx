@@ -49,7 +49,7 @@ export default function RequestDetailPage() {
 
   if (!request) return error ? <p className="error">{error}</p> : <p className="muted">Loading…</p>;
 
-  const actions = request.allowedActions.filter((a) => LABELS[a]);
+  const actions = (Array.isArray(request?.allowedActions) ? request.allowedActions : []).filter((a) => LABELS[a]);
   const needsReason = actions.includes('APPROVE') || actions.includes('REJECT');
 
   return (
