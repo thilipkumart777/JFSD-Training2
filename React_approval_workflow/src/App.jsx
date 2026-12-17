@@ -6,6 +6,7 @@ import DashboardPage from './pages/DashboardPage.jsx';
 import RequestListPage from './pages/RequestListPage.jsx';
 import RequestDetailPage from './pages/RequestDetailPage.jsx';
 import RequestFormPage from './pages/RequestFormPage.jsx';
+import UsersPage from './pages/UsersPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 
 /** URL -> page. Everything inside <Layout /> needs a login. */
@@ -18,6 +19,7 @@ export default function App() {
         <Route path="requests" element={<RequestListPage />} />
         <Route path="requests/new" element={<RequireAuth roles={['USER']}><RequestFormPage /></RequireAuth>} />
         <Route path="requests/:id" element={<RequestDetailPage />} />
+        <Route path="admin/users" element={<RequireAuth roles={['ADMIN']}><UsersPage /></RequireAuth>} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

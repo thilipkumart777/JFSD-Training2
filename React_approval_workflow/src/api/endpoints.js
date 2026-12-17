@@ -21,3 +21,7 @@ export const requests = {
   archive: (id) => api.post(`/requests/${id}/archive`),
   remove: (id) => api.delete(`/requests/${id}`),
 };
+
+export const users = {
+  list: () => api.get('/users'),
+};
